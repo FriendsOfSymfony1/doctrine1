@@ -880,7 +880,10 @@ class Doctrine_Table extends Doctrine_Configurable implements Countable, Seriali
     public function addIndex($index, array $definition)
     {
         if (isset($definition['fields'])) {
-            foreach ((array) $definition['fields'] as $key => $field) {
+            // Make sure that the fields is an array
+            $definition['fields'] = (array) $definition['fields'];
+
+            foreach ($definition['fields'] as $key => $field) {
                 if (is_numeric($key)) {
                     $definition['fields'][$key] = $this->getColumnName($field);
                 } else {
@@ -1173,14 +1176,14 @@ class Doctrine_Table extends Doctrine_Configurable implements Countable, Seriali
     {
         // FIX ME: This is being used in places where an array is passed, but it should not be an array
         // For example in places where Doctrine should support composite foreign/primary keys
-        $fieldName = is_array($fieldName) ? $fieldName[0]:$fieldName;
-
-        if (isset($this->_columnNames[$fieldName])) {
-            return $this->_columnNames[$fieldName];
-        }
+        $fieldName = is_array($fieldName) ? $fieldName[0] : $fieldName;
 
         if (null === $fieldName) {
             return '';
+        }
+
+        if (isset($this->_columnNames[$fieldName])) {
+            return $this->_columnNames[$fieldName];
         }
 
         return strtolower($fieldName);
