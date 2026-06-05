@@ -38,6 +38,15 @@ jobs:
           - "8.4"
           - "8.5"
 
+    services:
+      mysql:
+        image: mysql:5.5.62
+        env:
+          MYSQL_DATABASE: test
+          MYSQL_ROOT_PASSWORD: testrootpass
+        ports:
+          - 3306:3306
+
     steps:
       - name: Checkout
         uses: actions/checkout@v3
@@ -48,6 +57,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: "${{ matrix.php-version }}"
+          ini-values: apc.enable_cli=on,apc.use_request_time=off,memory_limit=-1,short_open_tag=off,magic_quotes_gpc=off,date.timezone="UTC"
 
       - name: Get composer cache directory
         id: composer-cache
@@ -64,4 +74,6 @@ jobs:
         run: composer install --prefer-dist
 
       - name: Run Tests
-        run: cd tests && php run.php
+        env:
+          MYSQL_DSN: 'mysql:host=127.0.0.1;dbname=test;user=root;password=testrootpass'
+        run: php tests/run.php
