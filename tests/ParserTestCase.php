@@ -85,6 +85,18 @@ w00t: not now
         $this->assertEqual('test', $result);
     }
 
+    public function testLoadSerializedDataWithNullBytes()
+    {
+        $data = array('binary' => "a\0b");
+        $serialized = Doctrine_Parser::dump($data, 'serialize');
+        $this->assertIdentical($data, Doctrine_Parser::load($serialized, 'serialize'));
+    }
+
+    public function testLoadSingleLineYamlWithNullBytes()
+    {
+        $this->assertIdentical(array('value' => "a\0b"), Doctrine_Parser::load("value: a\0b", 'yml'));
+    }
+
     public function testLoadFromString()
     {
         $yml = "---

@@ -120,7 +120,7 @@ abstract class Doctrine_Parser
     public function doLoad($path)
     {
         ob_start();
-        if ( ! file_exists($path)) {
+        if (strpos($path, "\0") !== false || ! file_exists($path)) {
             $contents = $path;
             $path = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'dparser_' . microtime();
 
