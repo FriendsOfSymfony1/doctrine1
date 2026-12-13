@@ -346,6 +346,7 @@ class Doctrine_Collection extends Doctrine_Access implements Countable, Iterator
      */
     public function remove($key)
     {
+        $key ??= '';
         $removed = $this->data[$key];
 
         unset($this->data[$key]);
@@ -360,6 +361,7 @@ class Doctrine_Collection extends Doctrine_Access implements Countable, Iterator
      */
     public function contains($key)
     {
+        $key ??= '';
         return isset($this->data[$key]);
     }
 
@@ -392,7 +394,7 @@ class Doctrine_Collection extends Doctrine_Access implements Countable, Iterator
      */
     public function get($key)
     {
-        if ( ! isset($this->data[$key])) {
+        if ($key === null || ! isset($this->data[$key])) {
             $record = $this->_table->create();
 
             if (isset($this->referenceField)) {
@@ -471,6 +473,7 @@ class Doctrine_Collection extends Doctrine_Access implements Countable, Iterator
      */
     public function set($key, $record)
     {
+        $key ??= '';
         if (isset($this->referenceField)) {
             $record->set($this->referenceField, $this->reference, false);
         }
