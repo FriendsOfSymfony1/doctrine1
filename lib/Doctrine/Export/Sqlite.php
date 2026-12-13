@@ -62,11 +62,12 @@ class Doctrine_Export_Sqlite extends Doctrine_Export
      * Create sqlite database file
      *
      * @param string $databaseFile  Path of the database that should be dropped
-     * @return void
+     * @return PDO
      */
     public function createDatabase($databaseFile)
     {
-        return new PDO('sqlite:' . $databaseFile);
+        $dsn = 'sqlite:' . $databaseFile;
+        return class_exists(Pdo\Sqlite::class, false) ? new Pdo\Sqlite($dsn) : new PDO($dsn);
     }
 
     /**
