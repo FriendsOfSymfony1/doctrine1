@@ -127,7 +127,8 @@ abstract class Doctrine_Hydrator_Graph extends Doctrine_Hydrator_Abstract
 
             if ($table->getConnection()->getAttribute(Doctrine_Core::ATTR_PORTABILITY) & Doctrine_Core::PORTABILITY_RTRIM) {
                 foreach($data as $key => $foo) {
-                    $data[$key] = (is_string($foo)) ? rtrim($foo) : $foo;
+                    // Keep the pre-PHP 8.6 whitespace set so form feeds survive hydration.
+                    $data[$key] = is_string($foo) ? rtrim($foo, " \t\n\r\0\x0B") : $foo;
                 }
             }
 

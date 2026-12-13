@@ -57,6 +57,24 @@ class Doctrine_Hydrate_TestCase extends Doctrine_UnitTestCase
     public function prepareData()
     { }
 
+    public function testPortabilityRtrimPreservesFormFeed()
+    {
+        $group = new Group();
+        $group->name = "Group\f \t";
+        $group->save();
+
+        $portability = $this->conn->getAttribute(Doctrine_Core::ATTR_PORTABILITY);
+        try {
+            $this->conn->setAttribute(Doctrine_Core::ATTR_PORTABILITY, Doctrine_Core::PORTABILITY_RTRIM);
+            $row = Doctrine_Query::create()->from('Group g')->where('g.id = ?', $group->id)
+                ->fetchOne(array(), Doctrine_Core::HYDRATE_ARRAY);
+            $this->assertIdentical("Group\f", $row['name']);
+        } finally {
+            $this->conn->setAttribute(Doctrine_Core::ATTR_PORTABILITY, $portability);
+            $group->delete();
+        }
+    }
+
     public function testHydrateHooks()
     {
         $user = new User();
