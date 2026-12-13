@@ -97,6 +97,24 @@ w00t: not now
         $this->assertIdentical(array('value' => "a\0b"), Doctrine_Parser::load("value: a\0b", 'yml'));
     }
 
+    public function testYamlPreservesOctalIntegersOutsideTheIntegerRange()
+    {
+        $max = '0'.decoct(PHP_INT_MAX);
+        $overflow = $max.'7';
+        $data = Doctrine_Parser::load("mode: 0755\nmax: $max\noverflow: $overflow\n", 'yml');
+
+        $this->assertIdentical(0755, $data['mode']);
+        $this->assertIdentical(PHP_INT_MAX, $data['max']);
+        $this->assertIdentical($overflow, $data['overflow']);
+    }
+
+    public function testYamlPreservesInvalidOctalDigitsAsAString()
+    {
+        $data = Doctrine_Parser::load("value: 0189\n", 'yml');
+
+        $this->assertIdentical('0189', $data['value']);
+    }
+
     public function testLoadFromString()
     {
         $yml = "---
