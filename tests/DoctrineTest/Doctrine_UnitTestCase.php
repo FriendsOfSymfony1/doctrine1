@@ -93,6 +93,11 @@ class Doctrine_UnitTestCase extends UnitTestCase
         return $this->_name;
     }
 
+    protected function createSqliteMemoryConnection()
+    {
+        return class_exists(Pdo\Sqlite::class, false) ? new Pdo\Sqlite('sqlite::memory:') : new PDO('sqlite::memory:');
+    }
+
     public function init()
     {
         $this->_name = get_class($this);
@@ -166,8 +171,12 @@ class Doctrine_UnitTestCase extends UnitTestCase
 
         } catch(Doctrine_Manager_Exception $e) {
             if ($this->driverName == 'main') {
-                $this->dbh = new PDO('sqlite::memory:');
-                $this->dbh->sqliteCreateFunction('trim', 'trim', 1);
+                $this->dbh = $this->createSqliteMemoryConnection();
+                if ($this->dbh instanceof Pdo\Sqlite) {
+                    $this->dbh->createFunction('trim', 'trim', 1);
+                } else {
+                    $this->dbh->sqliteCreateFunction('trim', 'trim', 1);
+                }
             } else {
                 $this->dbh = $this->adapter = new Doctrine_Adapter_Mock($this->driverName);
             }

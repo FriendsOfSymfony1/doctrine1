@@ -74,10 +74,7 @@ class Doctrine_Connection_Sqlite extends Doctrine_Connection_Common
             // Can be overwritten by user later
             $this->dbh->setAttribute(PDO::ATTR_STRINGIFY_FETCHES, true);
 
-            $this->dbh->sqliteCreateFunction('mod',    array('Doctrine_Expression_Sqlite', 'modImpl'), 2);
-            $this->dbh->sqliteCreateFunction('concat', array('Doctrine_Expression_Sqlite', 'concatImpl'));
-            $this->dbh->sqliteCreateFunction('md5', 'md5', 1);
-            $this->dbh->sqliteCreateFunction('now', array('Doctrine_Expression_Sqlite', 'nowImpl'), 0);
+            $this->registerFunctions();
         }
     }
 
@@ -105,12 +102,19 @@ class Doctrine_Connection_Sqlite extends Doctrine_Connection_Common
             $this->dbh->setAttribute(PDO::ATTR_STRINGIFY_FETCHES, true);
         }
 
-        $this->dbh->sqliteCreateFunction('mod',    array('Doctrine_Expression_Sqlite', 'modImpl'), 2);
-        $this->dbh->sqliteCreateFunction('concat', array('Doctrine_Expression_Sqlite', 'concatImpl'));
-        $this->dbh->sqliteCreateFunction('md5', 'md5', 1);
-        $this->dbh->sqliteCreateFunction('now', array('Doctrine_Expression_Sqlite', 'nowImpl'), 0);
+        $this->registerFunctions();
 
         return $connected;
+    }
+
+    private function registerFunctions()
+    {
+        // Older PHP versions and existing plain PDO handles only expose sqliteCreateFunction().
+        $method = $this->dbh instanceof Pdo\Sqlite ? 'createFunction' : 'sqliteCreateFunction';
+        $this->dbh->$method('mod', array('Doctrine_Expression_Sqlite', 'modImpl'), 2);
+        $this->dbh->$method('concat', array('Doctrine_Expression_Sqlite', 'concatImpl'));
+        $this->dbh->$method('md5', 'md5', 1);
+        $this->dbh->$method('now', array('Doctrine_Expression_Sqlite', 'nowImpl'), 0);
     }
 
     /**

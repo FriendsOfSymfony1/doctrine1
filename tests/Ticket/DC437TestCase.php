@@ -35,13 +35,8 @@ class Doctrine_Ticket_DC437_TestCase extends Doctrine_UnitTestCase
     private function prepareConnections()
     {
     	// Establish two new individual connections
-        $dsn = 'sqlite::memory:';
-        $dbh = new PDO($dsn);
-        $this->manager->openConnection($dbh, 'conn1', false);
-
-        $dsn = 'sqlite::memory:';
-        $dbh = new PDO($dsn);
-        $this->manager->openConnection($dbh, 'conn2', false);
+        $this->manager->openConnection($this->createSqliteMemoryConnection(), 'conn1', false);
+        $this->manager->openConnection($this->createSqliteMemoryConnection(), 'conn2', false);
     }
 
     public function prepareTables()
