@@ -48,13 +48,13 @@ class Doctrine_Manager_TestCase extends Doctrine_UnitTestCase
         $this->assertTrue($this->manager->getIterator() instanceof ArrayIterator);
     }
     public function testCount() {
-        $this->assertTrue(is_integer(count($this->manager)));
+        $this->assertTrue(is_int(count($this->manager)));
     }
     public function testGetCurrentConnection() {
         $this->assertTrue($this->manager->getCurrentConnection() === $this->connection);
     }
     public function testGetConnections() {
-        $this->assertTrue(is_integer(count($this->manager->getConnections())));
+        $this->assertTrue(is_int(count($this->manager->getConnections())));
     }
     public function testClassifyTableize() {
         $name = "Forum_Category";
