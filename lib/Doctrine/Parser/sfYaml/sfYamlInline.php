@@ -399,9 +399,17 @@ class sfYamlInline
       case 0 === strpos($scalar, '!!php/object:'):
         return unserialize(substr($scalar, 13));
       case ctype_digit($scalar):
-        $raw = $scalar;
+        // Return the original string if integer conversion would lose precision.
+        if ('0' === $scalar[0])
+        {
+          $cast = intval($scalar, 8);
+
+          return decoct($cast) === (ltrim($scalar, '0') ?: '0') ? $cast : $scalar;
+        }
+
         $cast = intval($scalar);
-        return '0' == $scalar[0] ? octdec($scalar) : (((string) $raw == (string) $cast) ? $cast : $raw);
+
+        return (string) $cast === $scalar ? $cast : $scalar;
       case in_array(strtolower($scalar), $trueValues):
         return true;
       case in_array(strtolower($scalar), $falseValues):
