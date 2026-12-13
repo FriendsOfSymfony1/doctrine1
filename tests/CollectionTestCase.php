@@ -99,6 +99,42 @@ class Doctrine_Collection_TestCase extends Doctrine_UnitTestCase
         $this->assertEqual($coll[0]->name, 'zYne');
     }
 
+    public function testGetWithNullKeyAppendsWithoutChangingTheKeyColumn()
+    {
+        $coll = new Doctrine_Collection('User', 'name');
+        $first = $coll->get(null);
+        $second = $coll->get(null);
+
+        $this->assertIdentical(array(0, 1), $coll->getKeys());
+        $this->assertFalse($first === $second);
+        $this->assertNull($first->name);
+    }
+
+    public function testGetWithNullKeyAppendsEvenWhenEmptyStringKeyExists()
+    {
+        $coll = new Doctrine_Collection('User');
+        $user = new User();
+        $coll->set('', $user);
+
+        $appended = $coll->get(null);
+
+        $this->assertIdentical(array('' => $user, 0 => $appended), $coll->getData());
+        $this->assertFalse($appended === $user);
+    }
+
+    public function testSetContainsAndRemoveUseEmptyStringForNullKeys()
+    {
+        $coll = new Doctrine_Collection('User');
+        $user = new User();
+        $coll->set(null, $user);
+
+        $this->assertIdentical(array(''), $coll->getKeys());
+        $this->assertTrue($coll->contains(null));
+        $this->assertIdentical($user, $coll->get(''));
+        $this->assertIdentical($user, $coll->remove(null));
+        $this->assertIdentical(array(), $coll->getKeys());
+    }
+
     public function testLoadRelatedForNormalAssociation() 
     {
         $resource = new Doctrine_Collection('Resource');
