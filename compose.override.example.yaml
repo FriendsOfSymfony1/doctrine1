@@ -1,0 +1,7 @@
+services:
+  php:
+    # Run containers as the local user so files created in the bind mount
+    # (vendor/, tests/tmp/, etc.) are not owned by root.
+    #
+    # Replace them with your numeric IDs from `id -u` / `id -g`.
+    user: "1000:1000"

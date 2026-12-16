@@ -12,7 +12,7 @@ This is a community driven fork of doctrine 1, as official support has been inte
 Requirements
 ------------
 
-PHP 5.3 and up.
+PHP 7.4 and up.
 
 
 Installation
@@ -30,16 +30,22 @@ Tests
 
 ### Prerequisites
 
-  * docker-engine version 17.12.0+
-  * docker-compose version 1.20.0+
+  * Docker Engine with Compose v2 (`docker compose`)
+  * [just](https://github.com/casey/just)
 
-### How to execute all tests on all supported PHP versions and dependencies?
+### How to execute tests
 
-    tests/bin/test
+    just test               # run tests on PHP 8.5 (default)
+    just test 8.4           # run tests on a specific PHP version
+    just test-all           # run tests on all supported PHP versions (7.4 - 8.5)
+    just clean-images       # remove all locally cached PHP images
+
+Additional arguments are passed to `tests/run.php`.
+The MySQL service can be started separately with `just db` when needed.
 
 ### When you finish your work day, do not forget to clean up your desk
 
-    docker-compose down
+    just clean
 
 
 Documentation

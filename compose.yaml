@@ -1,0 +1,29 @@
+services:
+  php:
+    image: doctrine1-php:${PHP_VERSION:-8.5}-alpine
+    build:
+      context: .docker/php
+      args:
+        PHP_VERSION: ${PHP_VERSION:-8.5}
+    working_dir: /app/tests
+    volumes:
+      - .:/app
+    environment:
+      HOME: /tmp
+      COMPOSER_HOME: /tmp/composer
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: test
+      MYSQL_ROOT_HOST: "%"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -u root --silent"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
