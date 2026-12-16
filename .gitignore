@@ -1,3 +1,5 @@
+/compose.override.yaml
+
 tests/DoctrineTest/doctrine_tests/*
 *TestCase.php
 /composer.lock
