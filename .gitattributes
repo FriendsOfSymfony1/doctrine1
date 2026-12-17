@@ -4,7 +4,8 @@
 /.github export-ignore
 
 /compose.yaml export-ignore
-/compose.override.yaml export-ignore
+/compose.override.example.yaml export-ignore
+
 /Justfile export-ignore
 /tests export-ignore
 /tools export-ignore
