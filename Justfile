@@ -28,7 +28,8 @@ test-all: \
     (test "8.2") \
     (test "8.3") \
     (test "8.4") \
-    (test "8.5")
+    (test "8.5") \
+    (test "8.6")
 
 # Open a shell inside the selected PHP container.
 shell php=defaultPhp: (ensureImage php)
@@ -51,6 +52,7 @@ db:
     -docker image rm "doctrine1-php:8.3-alpine"
     -docker image rm "doctrine1-php:8.4-alpine"
     -docker image rm "doctrine1-php:8.5-alpine"
+    -docker image rm "doctrine1-php:8.6-alpine"
 
 # Stop all containers and remove volumes.
 clean:
