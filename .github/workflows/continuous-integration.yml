@@ -33,6 +33,7 @@ jobs:
   tests:
     name: "Doctrine1 Tests"
     runs-on: "ubuntu-latest"
+    continue-on-error: ${{ matrix.experimental || false }}
 
     strategy:
       matrix:
@@ -44,6 +45,9 @@ jobs:
           - "8.3"
           - "8.4"
           - "8.5"
+        include:
+          - php-version: "8.6"
+            experimental: true
 
     steps:
       - name: Checkout

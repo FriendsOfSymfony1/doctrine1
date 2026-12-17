@@ -34,7 +34,7 @@ Run `just` without arguments to list all available commands.
 just                     # list available commands
 just test                # run tests on PHP 8.5 (default)
 just test 8.4            # run tests on a specific PHP version
-just test-all            # run tests on all supported versions (7.4 - 8.5)
+just test-all            # run tests on all supported versions
 just test 8.5 -- -filter Query  # pass arguments to tests/run.php
 ```
 
@@ -53,7 +53,7 @@ just clean-images        # remove all locally cached PHP images
 just clean               # stop containers and remove volumes
 ```
 
-The test containers use an Alpine PHP image with PHP 7.4 through 8.5.
+The test containers use an Alpine PHP image.
 MySQL is available as a separate Compose service when needed.
 
 ### Cleaning up
@@ -72,7 +72,7 @@ just clean-images
 
 ### Running tests without Docker
 
-Tests can also be run directly with a local PHP 7.4–8.5 installation.
+Tests can also be run directly with a local PHP installation.
 Make sure the required extensions from `composer.json` are enabled,
 along with `pdo_sqlite` and `pdo_mysql`:
 
