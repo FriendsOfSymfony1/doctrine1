@@ -33,7 +33,7 @@
 abstract class Doctrine_Record_Abstract extends Doctrine_Access
 {
     /**
-     * @param Doctrine_Table $_table     reference to associated Doctrine_Table instance
+     * @var Doctrine_Table $_table     reference to associated Doctrine_Table instance
      */
     protected $_table;
 
@@ -344,7 +344,7 @@ abstract class Doctrine_Record_Abstract extends Doctrine_Access
      *                          If a string, Doctrine will try to instantiate an object of the classes Doctrine_Template_$tpl and subsequently $tpl, using also autoloading capabilities if defined.
      * @param array $options    argument to pass to the template constructor if $tpl is a class name
      * @throws Doctrine_Record_Exception    if $tpl is neither an instance of Doctrine_Template subclass or a valid class name, that could be instantiated.
-     * @return Doctrine_Record  this object; provides a fluent interface.
+     * @return self  this object; provides a fluent interface.
      */
     public function actAs($tpl, array $options = array())
     {
@@ -383,7 +383,7 @@ abstract class Doctrine_Record_Abstract extends Doctrine_Access
      *
      * @param mixed $constraint     either a SQL constraint portion or an array of CHECK constraints. If array, all values will be added as constraint
      * @param string $name          optional constraint name. Not used if $constraint is an array.
-     * @return Doctrine_Record      this object
+     * @return self      this object
      */
     public function check($constraint, $name = null)
     {

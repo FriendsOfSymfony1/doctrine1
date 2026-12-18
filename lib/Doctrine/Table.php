@@ -46,7 +46,7 @@ class Doctrine_Table extends Doctrine_Configurable implements Countable, Seriali
 
     /**
      * @see Doctrine_Identifier constants
-     * @var integer $identifierType                     the type of identifier this table uses
+     * @var int $identifierType                     the type of identifier this table uses
      */
     protected $_identifierType;
 
@@ -854,7 +854,7 @@ class Doctrine_Table extends Doctrine_Configurable implements Countable, Seriali
      * @param $definition
      * @param mixed $name   if string used as name for the constraint.
      *                      Otherwise it is indexed numerically.
-     * @return void
+     * @return self
      */
     public function addCheckConstraint($definition, $name)
     {
@@ -873,8 +873,11 @@ class Doctrine_Table extends Doctrine_Configurable implements Countable, Seriali
      * This method adds an INDEX to the schema definition.
      * It does not add the index to the physical table in the db; @see export().
      *
-     * @param string $index         index name
-     * @param array $definition     keys are type, fields
+     * @param string $index The index name
+     * @param array{
+     *     fields?: array<non-empty-string>,
+     *     type?: string,
+     * } $definition The index definition
      * @return void
      */
     public function addIndex($index, array $definition)
@@ -1169,8 +1172,7 @@ class Doctrine_Table extends Doctrine_Configurable implements Countable, Seriali
      * If the actual name for the alias cannot be found
      * this method returns the given alias.
      *
-     * @param string $alias         column alias
-     * @return string               column name
+     * @param string|list<string> $fieldName column alias
      */
     public function getColumnName($fieldName)
     {
