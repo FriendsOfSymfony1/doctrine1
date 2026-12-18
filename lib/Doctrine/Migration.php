@@ -329,7 +329,9 @@ class Doctrine_Migration
         }
 
         if ($this->hasErrors()) {
-            $this->_connection->rollback();
+            if ($this->_connection->getDbh()->inTransaction()) {
+                $this->_connection->rollback();
+            }
 
             if ($dryRun) {
                 return false;
@@ -338,14 +340,22 @@ class Doctrine_Migration
         }
 
         if ($dryRun) {
-            $this->_connection->rollback();
+            if ($this->_connection->getDbh()->inTransaction()) {
+                $this->_connection->rollback();
+            }
             if ($this->hasErrors()) {
                 return false;
             }
             return $to;
         }
 
-        $this->_connection->commit();
+        // MySQL implicitly commits DDL (CREATE/ALTER/DROP TABLE), closing the
+        // outer PDO transaction. Guard against calling commit() on a connection
+        // that PDO no longer considers in-transaction; the schema change is
+        // already persisted and setCurrentVersion() still needs to run.
+        if ($this->_connection->getDbh()->inTransaction()) {
+            $this->_connection->commit();
+        }
         $this->setCurrentVersion($to);
 
         return $to;
