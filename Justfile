@@ -7,22 +7,22 @@ list:
 # Build the PHP image for the selected version.
 [arg('php', pattern='\d+\.\d+', help='PHP version in major.minor format')]
 build php=defaultPhp *args:
-    PHP_VERSION={{php}} docker compose build php {{args}}
+    PHP_VERSION="{{php}}" docker compose build php {{args}}
 
 [arg('php', pattern='\d+\.\d+', help='PHP version in major.minor format')]
 build-no-cache php=defaultPhp *args:
-    PHP_VERSION={{php}} docker compose build --no-cache php {{args}}
+    PHP_VERSION="{{php}}" docker compose build --no-cache php {{args}}
 
 # Build the selected image only if it is not present locally.
 [arg('php', pattern='\d+\.\d+', help='PHP version in major.minor format')]
 ensureImage php=defaultPhp:
     @docker image inspect "doctrine1-php:{{php}}-alpine" >/dev/null 2>&1 \
-    || PHP_VERSION={{php}} docker compose build php
+    || PHP_VERSION="{{php}}" docker compose build php
 
 # Run the test suite. Extra arguments are passed to tests/run.php.
 [arg('php', pattern='\d+\.\d+', help='PHP version in major.minor format')]
 test php=defaultPhp *args: (ensureImage php)
-    PHP_VERSION={{php}} docker compose run --rm php php run.php {{args}}
+    PHP_VERSION="{{php}}" docker compose run --rm php php run.php {{args}}
 
 # Run the test suite on every supported PHP version.
 test-all: \
@@ -38,12 +38,12 @@ test-all: \
 # Open a shell inside the selected PHP container.
 [arg('php', pattern='\d+\.\d+', help='PHP version in major.minor format')]
 shell php=defaultPhp: (ensureImage php)
-    PHP_VERSION={{php}} docker compose run --rm php sh
+    PHP_VERSION="{{php}}" docker compose run --rm php sh
 
 # Print PHP version and loaded extensions inside the selected PHP image.
 [arg('php', pattern='\d+\.\d+', help='PHP version in major.minor format')]
 php-info php=defaultPhp: (ensureImage php)
-    PHP_VERSION={{php}} docker compose run --rm php sh -c 'php -v && php -m'
+    PHP_VERSION="{{php}}" docker compose run --rm php sh -c 'php -v && php -m'
 
 # Start MySQL and wait until it is healthy.
 db:
