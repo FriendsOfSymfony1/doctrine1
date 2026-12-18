@@ -22,7 +22,7 @@ ensureImage php=defaultPhp:
 # Run the test suite. Extra arguments are passed to tests/run.php.
 [arg('php', pattern='\d+\.\d+', help='PHP version in major.minor format')]
 test php=defaultPhp *args: (ensureImage php)
-    PHP_VERSION="{{php}}" docker compose run --rm php php run.php {{args}}
+    PHP_VERSION="{{php}}" docker compose run --rm php php run.php -- {{args}}
 
 # Run the test suite on every supported PHP version.
 test-all: \
