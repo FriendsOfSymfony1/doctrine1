@@ -35,7 +35,7 @@ just                     # list available commands
 just test                # run tests on PHP 8.5 (default)
 just test 8.4            # run tests on a specific PHP version
 just test-all            # run tests on all supported versions
-just test 8.5 -- -filter Query  # pass arguments to tests/run.php
+just test 8.5 --filter Query  # pass arguments to tests/run.php
 ```
 
 The first test run builds the required PHP image and may require network
@@ -85,7 +85,7 @@ php run.php
 Arguments supported by `tests/run.php` can be passed directly, for example:
 
 ```bash
-php run.php -filter Query
+php run.php --filter Query
 ```
 
 ## Documentation
